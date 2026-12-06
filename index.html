@@ -9,7 +9,9 @@
   :root {
     --background-color: #ffffff;
     --text-color: #222222;
+    --muted-color: #5e5e5e;
     --link-color: #1a5fb4;
+    --rule-color: #e2e2e2;
   }
   /* ============================== */
 
@@ -24,8 +26,30 @@
   }
   a { color: var(--link-color); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  h1 { font-weight: normal; margin-bottom: 1.5rem; }
-  summary { cursor: pointer; }
+  h1 { font-weight: normal; margin-bottom: 0.25rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+  .contact { color: var(--muted-color); margin-top: 0; }
+  nav { margin: 1.5rem 0; padding: 0.5rem 0; border-top: 1px solid var(--rule-color); border-bottom: 1px solid var(--rule-color); }
+  nav a { margin-right: 1rem; white-space: nowrap; }
+
+  details { border-bottom: 1px solid var(--rule-color); padding: 0.75rem 0; }
+  summary { cursor: pointer; font-size: 1.15rem; }
+  .note { color: var(--muted-color); font-size: 0.95rem; }
+
+  /* Paper entries */
+  ol.papers { padding-left: 2.25rem; }
+  ol.papers li { margin-bottom: 0.9rem; }
+  .title { font-weight: bold; }
+  .authors, .links { display: block; }
+  .authors { color: var(--muted-color); }
+  .links { font-size: 0.95rem; }
+
+  /* Dated lists (positions, talks, teaching, ...) */
+  ul.dated, ol.dated { padding-left: 2.25rem; }
+  ul.dated li, ol.dated li { margin-bottom: 0.2rem; }
+  .date { color: var(--muted-color); white-space: nowrap; }
+  .sub { display: block; color: var(--muted-color); }
+
   .cy-image { text-align: center; margin-top: 3rem; }
   .cy-image img { width: 100%; max-width: 360px; height: auto; }
 </style>
@@ -33,216 +57,320 @@
 <body>
 
 <h1>Pat Lank</h1>
+<p class="contact"><a href="mailto:lankp.math@gmail.com">lankp.math@gmail.com</a> &middot; <a href="https://arxiv.org/a/lank_p_1.html">arXiv</a></p>
 
-<p>I am a postdoctoral research fellow for the Department of Mathematics at <a href="https://www.unimi.it/en">Università degli Studi di Milano</a> under the supervision of <a href="https://www.unimi.it/en/ugov/person/amnon-neeman">Amnon Neeman</a>. During April 2024, I was a research associate at the <a href="https://www.slmath.org/programs/356">Simons-Laufer Mathematical Sciences Institute</a>. Prior to this, I was a PhD student at the University of South Carolina under the supervision of <a href="https://www.matthewrobertballard.com">Matthew Ballard</a>, as well as an M.Sc. student at the University of New Mexico under the supervision of <a href="http://www.math.unm.edu/~buium">Alexandru Buium</a>.</p>
+<p>I am a postdoctoral research fellow in the Department of Mathematics at <a href="https://www.unimi.it/en">Università degli Studi di Milano</a> under the supervision of <a href="https://www.unimi.it/en/ugov/person/amnon-neeman">Amnon Neeman</a>. During April 2024, I was a research associate at the <a href="https://www.slmath.org/programs/356">Simons-Laufer Mathematical Sciences Institute</a>. Prior to this, I was a PhD student at the University of South Carolina under the supervision of <a href="https://www.matthewrobertballard.com">Matthew Ballard</a>, and an M.Sc. student at the University of New Mexico under the supervision of <a href="http://www.math.unm.edu/~buium">Alexandru Buium</a>.</p>
 
-<p>My work is on algebraic geometry, especially towards singularity theory, using methods from derived categories and homological algebra. See below for details. 
+<p>My work is in algebraic geometry, especially towards singularity theory, using methods from derived categories and homological algebra.</p>
 
+<nav>
+  <a href="#background">Background</a>
+  <a href="#research">Research</a>
+  <a href="#projects">Projects &amp; notes</a>
+  <a href="#talks">Talks</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#mentorship">Mentorship</a>
+  <a href="#awards">Grants &amp; awards</a>
+  <a href="#service">Service</a>
+</nav>
 
-<p>A copy of my CV may be found <a href="/assets/PDFs/LankCV.pdf">here</a></p>
+<!-- ===================== BACKGROUND ===================== -->
+<details id="background" open>
+<summary><strong>Positions and education</strong></summary>
 
-<details id="publications">
+<h3>Positions</h3>
+<ul class="dated">
+	<li>Postdoctoral research fellow, Università degli Studi di Milano, Italy <span class="date">&mdash; Fall 2024 to present</span>
+		<span class="sub">Supervisor: Amnon Neeman</span></li>
+	<li>Research associate, Simons-Laufer Mathematical Sciences Institute, USA <span class="date">&mdash; April 2024</span></li>
+</ul>
+
+<h3>Education</h3>
+<ul class="dated">
+	<li>PhD in Mathematics, University of South Carolina, USA <span class="date">&mdash; January 2021 to May 2024</span>
+		<span class="sub">Advisor: Matthew Ballard</span></li>
+	<li>M.Sc. in Mathematics, University of New Mexico, USA <span class="date">&mdash; August 2017 to December 2020</span>
+		<span class="sub">Advisor: Alexandru Buium</span></li>
+	<li>B.Sc. in Mathematics, University of Massachusetts Lowell, USA <span class="date">&mdash; August 2015 to August 2017</span></li>
+</ul>
+</details>
+
+<!-- ===================== RESEARCH ===================== -->
+<details id="research" open>
 <summary><strong>Publications and preprints</strong></summary>
 
-<br>
+<h3>Published and accepted</h3>
+<ol class="papers" reversed>
+	<li><span class="title">Compact approximation and descent for algebraic stacks</span>
+		<span class="authors">with Jack Hall, Fei Peng, Alicia Lamarche</span>
+		<span class="links"><a href="https://arxiv.org/abs/2504.21125">arXiv</a> | <a href="https://doi.org/10.1017/fms.2026.10273">Forum Math. Sigma</a></span></li>
+	<li><span class="title">Measuring birational derived splinters</span>
+		<span class="authors">with Timothy De Deyn, Kabeer Manali Rahul, Sridhar Venkatesh</span>
+		<span class="links"><a href="https://arxiv.org/abs/2510.26648">arXiv</a> | <a href="https://doi.org/10.1112/blms.70362">Bull. Lond. Math. Soc.</a></span></li>
+	<li><span class="title">Integral transforms on singularity categories for Noetherian schemes</span>
+		<span class="authors">with Uttaran Dutta, Kabeer Manali Rahul</span>
+		<span class="links"><a href="https://arxiv.org/abs/2501.13834">arXiv</a> | accepted to Michigan Math. J.</span></li>
+	<li><span class="title">Measuring rationality of Schwede–Takagi pairs</span>
+		<span class="authors">with Peter McDonald, Sridhar Venkatesh</span>
+		<span class="links"><a href="https://arxiv.org/abs/2501.02783">arXiv</a> | <a href="https://doi.org/10.1016/j.jpaa.2026.108268">J. Pure Appl. Algebra</a></span></li>
+	<li><span class="title">Triangulated characterizations of singularities</span>
+		<span class="authors">with Sridhar Venkatesh</span>
+		<span class="links"><a href="https://arxiv.org/abs/2405.04389">arXiv</a> | <a href="https://doi.org/10.1017/nmj.2025.11">Nagoya Math. J.</a></span></li>
+	<li><span class="title">Closedness of the singular locus and generation for derived categories</span>
+		<span class="authors">with Souvik Dey</span>
+		<span class="links"><a href="https://arxiv.org/abs/2403.19564">arXiv</a> | <a href="https://doi.org/10.1016/j.jalgebra.2025.07.007">J. Algebra</a></span></li>
+	<li><span class="title">Dévissage for generation in derived categories</span>
+		<span class="authors">with Souvik Dey</span>
+		<span class="links"><a href="https://arxiv.org/abs/2401.13661">arXiv</a> | <a href="https://pubs.ams.org/PROC/2026-154-03/S0002-9939-2026-17528-7">Proc. Amer. Math. Soc.</a></span></li>
+	<li><span class="title">Approximation by perfect complexes detects Rouquier dimension</span>
+		<span class="authors">with Noah Olander</span>
+		<span class="links"><a href="https://arxiv.org/abs/2401.10146">arXiv</a> | <a href="http://www.mathjournals.org/mmj/2025-025-001/2025-025-001-002.html">Mosc. Math. J.</a></span></li>
+	<li><span class="title">Descent and generation for noncommutative coherent algebras over schemes</span>
+		<span class="authors">with Timothy De Deyn, Kabeer Manali Rahul</span>
+		<span class="links"><a href="https://arxiv.org/abs/2410.01785">arXiv</a> | accepted to J. Lond. Math. Soc.</span></li>
+	<li><span class="title">Preservation for generation along the structure morphism of coherent algebras over a scheme</span>
+		<span class="authors">with Anirban Bhaduri, Souvik Dey</span>
+		<span class="links"><a href="https://arxiv.org/abs/2312.02840">arXiv</a> | <a href="https://doi.org/10.1112/blms.70066">Bull. Lond. Math. Soc.</a></span></li>
+	<li><span class="title">Descent conditions for generation in derived categories</span>
+		<span class="links"><a href="https://arxiv.org/abs/2308.08080">arXiv</a> | <a href="https://doi.org/10.1016/j.jpaa.2024.107671">J. Pure Appl. Algebra</a></span></li>
+	<li><span class="title">Strong generation for module categories</span>
+		<span class="authors">with Souvik Dey, Ryo Takahashi</span>
+		<span class="links"><a href="https://arxiv.org/abs/2307.13675">arXiv</a> | <a href="https://doi.org/10.1016/j.jpaa.2025.108070">J. Pure Appl. Algebra</a></span></li>
+	<li><span class="title">High Frobenius pushforwards generate the bounded derived category</span>
+		<span class="authors">with Matthew Ballard, Srikanth B. Iyengar, Alapan Mukhopadhyay, Josh Pollitz</span>
+		<span class="links"><a href="https://arxiv.org/abs/2303.18085">arXiv</a> | <a href="https://doi.org/10.1017/fms.2025.10156">Forum Math. Sigma</a></span></li>
+</ol>
 
-<strong>Local complete intersections are derived invariant</strong><br>
-<a href="https://arxiv.org/abs/2612.01393">arXiv</a><br><br>
+<h3>Under revision</h3>
+<ol class="papers" reversed>
+	<li><span class="title">Fppf descent and localizing subcategories for algebraic spaces</span>
+		<span class="links"><a href="https://arxiv.org/abs/2606.02377">arXiv</a> | European Math. J.</span></li>
+</ol>
 
-<strong>Krull dimension is a Fourier--Mukai invariant</strong><br>
-<a href="https://arxiv.org/abs/2611.41136">arXiv</a><br><br>
-
-<strong>Remarks on Fourier--Mukai invariances</strong><br>
-Elías Guisado Villalgordo<br>
-<a href="https://arxiv.org/abs/2611.21703">arXiv</a><br><br>
-
-<strong>Germwise singular Fourier--Mukai partnerships</strong><br>
-<a href="https://arxiv.org/abs/2610.29944">arXiv</a><br><br>
-
-<strong>Gluing weak approximability along recollements</strong><br>
-<a href="https://arxiv.org/abs/2610.22161">arXiv</a><br><br>
-
-<strong>A blowup criterion for regularity</strong><br>
-<a href="https://arxiv.org/abs/2609.15691">arXiv</a><br><br>
-
-<strong>Relative Fourier--Mukai theory for algebraic spaces</strong><br>
-Elías Guisado Villalgordo<br>
-<a href="https://arxiv.org/abs/2609.01298">arXiv</a><br><br>
-
-<strong>Fppf descent and localizing subcategories for algebraic spaces</strong><br>
-<a href="https://arxiv.org/abs/2606.02377">arXiv</a><br><br>
-
-<strong>Proxy smallness meets t-structures</strong><br>
-Michal Hrbek, Giovanna Le Gros, Sergio Pavon<br>
-<a href="https://arxiv.org/html/2605.26057">arXiv</a><br><br>
-
-<strong>Remarks on diagonal dimension for algebraic stacks</strong><br>
-Fei Peng<br>
-<a href="https://arxiv.org/html/2605.13416">arXiv</a><br><br>
-
-<strong>Dualizing complexes and t-structures for algebraic spaces</strong><br>
-<a href="https://arxiv.org/abs/2602.20742">arXiv</a><br><br>
-
-<strong>Perfect generation for regular algebraic stacks</strong><br>
-<a href="https://arxiv.org/abs/2601.04053">arXiv</a><br><br>
-
-<strong>Fiberwise criteria for Fourier--Mukai equivalences</strong><br>
-Elías Guisado Villalgordo, Kabeer Manali Rahul, Nebojsa Pavic<br>
-<a href="https://arxiv.org/abs/2512.16503">arXiv</a><br><br>
-
-<strong>Frobenius generation for algebraic stacks</strong><br>
-Fei Peng<br>
-<a href="https://arxiv.org/html/2512.05026">arXiv</a><br><br>
-
-<strong>Nonexistence of singly compactly generated t-structures for schemes</strong><br>
-Anirban Bhaduri, Timothy De Dey, Michal Hrbek, Kabeer Manali Rahul<br>
-<a href="https://arxiv.org/abs/2511.01622">arXiv</a><br><br>
-
-<strong>Measuring birational derived splinters</strong><br>
-Timothy De Deyn, Kabeer Manali Rahul, Sridhar Venkatesh<br>
-<a href="https://arxiv.org/abs/2510.26648">arXiv</a> |
-<a href="https://doi.org/10.1112/blms.70362">Bull. Lond. Math. Soc.</a><br><br>
-
-<strong>A note on quasi-perfect morphisms</strong><br>
-Timothy De Deyn, Kabeer Manali Rahul<br>
-<a href="https://arxiv.org/abs/2508.10845">arXiv</a><br><br>
-
-<strong>Simple criteria for higher rational singularities</strong><br>
-Sándor Kovács, Sridhar Venkatesh<br>
-<a href="https://arxiv.org/abs/2507.07351">arXiv</a><br><br>
-
-<strong>Perfectly generated t-structures for algebraic spaces</strong><br>
-Michal Hrbek, Simone Pizzirani<br>
-<a href="https://arxiv.org/abs/2506.18803">arXiv</a><br><br>
-
-<strong>Compact approximation and descent for algebraic stacks</strong><br>
-Jack Hall, Fei Peng, Alicia Lamarche<br>
-<a href="https://arxiv.org/abs/2504.21125">arXiv</a> |
-<a \href="https://doi.org/10.1017/fms.2026.10273">Forum Math. Sigma</a><br><br>
-
-<strong>Categorical characterizations of regularity for algebraic stacks</strong><br>
-Timothy De Deyn, Kabeer Manali Rahul, Fei Peng<br>
-<a href="https://arxiv.org/abs/2504.02813">arXiv</a><br><br>
-
-<strong>Descending strong generation in algebraic geometry</strong><br>
-Timothy De Deyn, Kabeer Manali Rahul<br>
-<a href="https://arxiv.org/abs/2502.08629">arXiv</a><br><br>
-
-<strong>Integral transforms on singularity categories for Noetherian schemes</strong><br>
-Uttaran Dutta, Kabeer Manali Rahul<br>
-<a href="https://arxiv.org/abs/2501.13834">arXiv</a> |
-accepted to Michigan Math. J.<br><br>
-
-<strong>Measuring rationality of Schwede--Takagi pairs</strong><br>
-Peter McDonald, Sridhar Venkatesh<br>
-<a href="https://arxiv.org/abs/2501.02783">arXiv</a> |
-<a href="https://doi.org/10.1016/j.jpaa.2026.108268">J. Pure Appl. Algebra</a><br><br>
-
-<strong>Descent and generation for noncommutative coherent algebras over schemes</strong><br>
-Timothy De Deyn, Kabeer Manali Rahul<br>
-<a href="https://arxiv.org/abs/2410.01785">arXiv</a> |
-accepted to J. Lond. Math. Soc.</a><br><br>
-
-<strong>Triangulated characterizations of singularities</strong><br>
-Sridhar Venkatesh<br>
-<a href="https://arxiv.org/abs/2405.04389">arXiv</a> |
-<a href="https://doi.org/10.1017/nmj.2025.11">Nagoya Math. J.</a><br><br>
-
-<strong>Classification and nonexistence for t-structures on derived categories of schemes</strong><br>
-Alex Clark, Kabeer Manali Rahul, Chris J. Parker<br>
-<a href="https://arxiv.org/abs/2404.08578">arXiv</a><br><br>
-
-<strong>Closedness of the singular locus and generation for derived categories</strong><br>
-Souvik Dey<br>
-<a href="https://arxiv.org/abs/2403.19564">arXiv</a> |
-<a href="https://doi.org/10.1016/j.jalgebra.2025.07.007">J. of Algebra</a><br><br>
-
-<strong>Dévissage for generation in derived categories</strong><br>
-Souvik Dey<br>
-<a href="https://arxiv.org/abs/2401.13661">arXiv</a> |
-<a href="https://www.ams.org/journals/proc/0000-000-00/S0002-9939-2026-17528-7/?active=current">Proc. Amer. Math. Soc.</a><br><br>
-
-<strong>Approximation by perfect complexes detects Rouquier dimension</strong><br>
-Noah Olander<br>
-<a href="https://arxiv.org/abs/2401.10146">arXiv</a> |
-<a href="http://www.mathjournals.org/mmj/2025-025-001/2025-025-001-002.html">Mosc. Math. J.</a><br><br>
-
-<strong>Approximability and Rouquier dimension for noncommutative algebras over schemes</strong><br>
-Timothy De Deyn, Kabeer Manali Rahul<br>
-<a href="https://arxiv.org/abs/2408.04561">arXiv</a><br><br>
-
-<strong>Preservation for generation along the structure morphism of coherent algebras over a scheme</strong><br>
-Anirban Bhaduri, Souvik Dey<br>
-<a href="https://arxiv.org/abs/2312.02840">arXiv</a> |
-<a href="https://doi.org/10.1112/blms.70066">Bull. Lond. Math. Soc.</a><br><br>
-
-<strong>Descent conditions for generation in derived categories</strong><br>
-<a href="https://arxiv.org/abs/2308.08080">arXiv</a> |
-<a href="https://doi.org/10.1016/j.jpaa.2024.107671">J. Pure Appl. Algebra</a><br><br>
-
-<strong>Strong generation for module categories</strong><br>
-Souvik Dey, Ryo Takahashi<br>
-<a href="https://arxiv.org/abs/2307.13675">arXiv</a> |
-<a href="https://doi.org/10.1016/j.jpaa.2025.108070">J. Pure Appl. Algebra</a><br><br>
-
-<strong>High Frobenius Pushforwards generate the bounded derived category</strong><br>
-Matthew Ballard, Srikanth B. Iyenga, Alapan Mukhopadhyay, Josh Pollitz<br>
-<a href="https://arxiv.org/abs/2303.18085">arXiv</a> |
-<a href="https://doi.org/10.1017/fms.2025.10156">Forum Math. Sigma</a><br><br>
-
+<h3>Preprints</h3>
+<ol class="papers" reversed>
+	<li><span class="title">Local complete intersections are derived invariant</span>
+		<span class="links"><a href="https://arxiv.org/abs/2612.01393">arXiv</a></span></li>
+	<li><span class="title">Krull dimension is a Fourier–Mukai invariant</span>
+		<span class="links"><a href="https://arxiv.org/abs/2611.41136">arXiv</a></span></li>
+	<li><span class="title">Remarks on Fourier–Mukai invariances</span>
+		<span class="authors">with Elías Guisado Villalgordo</span>
+		<span class="links"><a href="https://arxiv.org/abs/2611.21703">arXiv</a></span></li>
+	<li><span class="title">Germwise singular Fourier–Mukai partnerships</span>
+		<span class="links"><a href="https://arxiv.org/abs/2610.29944">arXiv</a></span></li>
+	<li><span class="title">Gluing weak approximability along recollements</span>
+		<span class="links"><a href="https://arxiv.org/abs/2610.22161">arXiv</a></span></li>
+	<li><span class="title">A blowup criterion for regularity</span>
+		<span class="links"><a href="https://arxiv.org/abs/2609.15691">arXiv</a></span></li>
+	<li><span class="title">Relative Fourier–Mukai theory for algebraic spaces</span>
+		<span class="authors">with Elías Guisado Villalgordo</span>
+		<span class="links"><a href="https://arxiv.org/abs/2609.01298">arXiv</a></span></li>
+	<li><span class="title">Proxy smallness meets t-structures</span>
+		<span class="authors">with Michal Hrbek, Giovanna Le Gros, Sergio Pavon</span>
+		<span class="links"><a href="https://arxiv.org/abs/2605.26057">arXiv</a></span></li>
+	<li><span class="title">Remarks on diagonal dimension for algebraic stacks</span>
+		<span class="authors">with Fei Peng</span>
+		<span class="links"><a href="https://arxiv.org/abs/2605.13416">arXiv</a></span></li>
+	<li><span class="title">Dualizing complexes and t-structures for algebraic spaces</span>
+		<span class="links"><a href="https://arxiv.org/abs/2602.20742">arXiv</a></span></li>
+	<li><span class="title">Perfect generation for regular algebraic stacks</span>
+		<span class="links"><a href="https://arxiv.org/abs/2601.04053">arXiv</a></span></li>
+	<li><span class="title">Fiberwise criteria for Fourier–Mukai equivalences</span>
+		<span class="authors">with Elías Guisado Villalgordo, Kabeer Manali Rahul, Nebojsa Pavic</span>
+		<span class="links"><a href="https://arxiv.org/abs/2512.16503">arXiv</a></span></li>
+	<li><span class="title">Frobenius generation for algebraic stacks</span>
+		<span class="authors">with Fei Peng</span>
+		<span class="links"><a href="https://arxiv.org/abs/2512.05026">arXiv</a></span></li>
+	<li><span class="title">Nonexistence of singly compactly generated t-structures for schemes</span>
+		<span class="authors">with Anirban Bhaduri, Timothy De Deyn, Michal Hrbek, Kabeer Manali Rahul</span>
+		<span class="links"><a href="https://arxiv.org/abs/2511.01622">arXiv</a></span></li>
+	<li><span class="title">A note on quasi-perfect morphisms</span>
+		<span class="authors">with Timothy De Deyn, Kabeer Manali Rahul</span>
+		<span class="links"><a href="https://arxiv.org/abs/2508.10845">arXiv</a></span></li>
+	<li><span class="title">Simple criteria for higher rational singularities</span>
+		<span class="authors">with Sándor Kovács, Sridhar Venkatesh</span>
+		<span class="links"><a href="https://arxiv.org/abs/2507.07351">arXiv</a></span></li>
+	<li><span class="title">Perfectly generated t-structures for algebraic spaces</span>
+		<span class="authors">with Michal Hrbek, Simone Pizzirani</span>
+		<span class="links"><a href="https://arxiv.org/abs/2506.18803">arXiv</a></span></li>
+	<li><span class="title">Categorical characterizations of regularity for algebraic stacks</span>
+		<span class="authors">with Timothy De Deyn, Kabeer Manali Rahul, Fei Peng</span>
+		<span class="links"><a href="https://arxiv.org/abs/2504.02813">arXiv</a></span></li>
+	<li><span class="title">Descending strong generation in algebraic geometry</span>
+		<span class="authors">with Timothy De Deyn, Kabeer Manali Rahul</span>
+		<span class="links"><a href="https://arxiv.org/abs/2502.08629">arXiv</a></span></li>
+	<li><span class="title">Approximability and Rouquier dimension for noncommutative algebras over schemes</span>
+		<span class="authors">with Timothy De Deyn, Kabeer Manali Rahul</span>
+		<span class="links"><a href="https://arxiv.org/abs/2408.04561">arXiv</a></span></li>
+	<li><span class="title">Classification and nonexistence for t-structures on derived categories of schemes</span>
+		<span class="authors">with Alex Clark, Kabeer Manali Rahul, Chris J. Parker</span>
+		<span class="links"><a href="https://arxiv.org/abs/2404.08578">arXiv</a></span></li>
+</ol>
 </details>
 
+<!-- ===================== PROJECTS & NOTES ===================== -->
 <details id="projects">
-<summary><strong>Projects</strong></summary>
+<summary><strong>Projects and notes</strong></summary>
 
-<br>
+<h3>Projects</h3>
+<ul>
+	<li><a href="https://github.com/lankp/Fourier--Mukai-theory">FMTheory</a>: an ongoing Lean formalization of Fourier–Mukai theory.</li>
+</ul>
 
- <a href="https://github.com/lankp/Fourier--Mukai-theory">FMTheory</a><br>
-An ongoing Lean formalization of Fourier--Mukai theory.<br><br>
-
-</details>
-  
-<details id="notes">
-<summary><strong>Notes</strong></summary>
-
-<br>
-
-<strong>Full faithful loci for integral transforms on algebraic stacks</strong><br>
-<a href="https://lankp.github.io/assets/PDFs/OlanderCheng.pdf">PDF</a><br><br>
-
-<strong>Gorensteinness is Fourier--Mukai invariant: A classical approach</strong><br>
-<a href="https://lankp.github.io/assets/PDFs/Gorenstein.pdf">PDF</a><br><br>
-
+<h3>Notes</h3>
+<ul>
+	<li><span class="title">Full faithful loci for integral transforms on algebraic stacks</span> &middot; <a href="/assets/PDFs/OlanderCheng.pdf">PDF</a></li>
+	<li><span class="title">Gorensteinness is Fourier–Mukai invariant: A classical approach</span> &middot; <a href="/assets/PDFs/Gorenstein.pdf">PDF</a></li>
+</ul>
 </details>
 
-<details>
+<!-- ===================== TALKS ===================== -->
+<details id="talks">
+<summary><strong>Invited talks and lectures</strong></summary>
+
+<h3>Lecture series</h3>
+<ol class="dated" reversed>
+	<li>Summer school on mirror symmetry, University of Zaragoza for RGAS <span class="date">&mdash; June 2026</span></li>
+	<li>Basque Center for Applied Mathematics, Spain <span class="date">&mdash; September 2025</span></li>
+	<li>Syzygies &amp; mirror symmetry, American Institute of Mathematics <span class="date">&mdash; September 2023</span></li>
+</ol>
+
+<h3>Invited talks</h3>
+<ol class="dated" reversed>
+	<li>Universität Graz <span class="date">&mdash; TBA</span></li>
+	<li>Oxford Algebraic Geometry Days <span class="date">&mdash; September 2026</span></li>
+	<li>International Conference on Representations of Algebras (ICRA) <span class="date">&mdash; June 2026</span></li>
+	<li>Univerzita Karlova <span class="date">&mdash; June 2026</span></li>
+	<li>University of Pennsylvania <span class="date">&mdash; April 2026</span></li>
+	<li>AMS Special Session, Tulane University <span class="date">&mdash; March 2026</span></li>
+	<li>Università di Pavia <span class="date">&mdash; March 2026</span></li>
+	<li>Max Planck Institute for Mathematics <span class="date">&mdash; February 2026</span></li>
+	<li>Conference at University of Genova <span class="date">&mdash; June 2025</span></li>
+	<li>Università degli Studi di Milano <span class="date">&mdash; April 2025</span></li>
+	<li>University of Glasgow <span class="date">&mdash; March 2025</span></li>
+	<li>Univerzita Karlova <span class="date">&mdash; February 2025</span></li>
+	<li>Universität Hamburg <span class="date">&mdash; January 2025</span></li>
+	<li>AGNES, Dartmouth University <span class="date">&mdash; November 2024</span></li>
+	<li>Purdue University <span class="date">&mdash; October 2024</span></li>
+	<li>AMS Special Session, Howard University <span class="date">&mdash; April 2024</span></li>
+	<li>COMA/NAG, Simons-Laufer Mathematical Sciences Institute <span class="date">&mdash; March 2024</span></li>
+	<li>AMS contributed paper session, Joint Mathematics Meetings <span class="date">&mdash; January 2024</span></li>
+	<li>University of Georgia <span class="date">&mdash; October 2023</span></li>
+	<li>New directions in group theory and triangulated categories <span class="date">&mdash; May 2023</span></li>
+	<li>Georgia algebraic geometry symposium (GAGS), University of Georgia <span class="date">&mdash; May 2023</span></li>
+	<li>Categorical methods in moduli theory, University of Pennsylvania <span class="date">&mdash; April 2023</span></li>
+	<li>AMS Special Session, Spring Central Sectional <span class="date">&mdash; April 2023</span></li>
+	<li>AMS Special Session, Southeast Sectional <span class="date">&mdash; March 2023</span></li>
+	<li>University of Utah <span class="date">&mdash; September 2022</span></li>
+	<li>Algebraic geometry &amp; singularity theory, University of Washington <span class="date">&mdash; June 2022</span></li>
+	<li>Commutative algebra regional expository seminar <span class="date">&mdash; April 2022</span></li>
+	<li>University of South Carolina <span class="date">&mdash; February 2022</span></li>
+	<li>Commutative algebra regional expository seminar <span class="date">&mdash; October 2021</span></li>
+	<li>Algebraic geometry number theory, University of South Carolina <span class="date">&mdash; March 2021</span></li>
+	<li>University of New Mexico <span class="date">&mdash; November 2019</span></li>
+	<li>University of New Mexico <span class="date">&mdash; December 2018</span></li>
+	<li>Women in mathematics in New England, Smith College <span class="date">&mdash; September 2016</span></li>
+	<li>MAA northeast spring section meeting, University of New England <span class="date">&mdash; June 2016</span></li>
+</ol>
+</details>
+
+<!-- ===================== TEACHING ===================== -->
+<details id="teaching">
 <summary><strong>Teaching</strong></summary>
 
-<br>
-
-<strong>University of South Carolina</strong>
-<ul>
-  <li>MATH 122 - Business Calculus, <a href="/teaching/USCMATH122S24/USCMATH122S24.html">Spring 2024</a></li>
-  <li>MATH 111i - Intensive Basic College Mathematics, Fall 2023</li>
-  <li>MATH 174 - Discrete structures for computer science, Spring 2023</li>
-  <li>MATH 111 - Basic College Mathematics, Fall 2022</li>
-  <li>MATH 241 - Calculus III, Summer 2022</li>
-  <li>MATH 122 - Business Calculus, Spring 2022</li>
-  <li>MATH 111 - Basic College Mathematics, Fall 2021 (overload)</li>
-  <li>MATH 115 - Precalculus, Fall 2021</li>
-  <li>MATH 241 - Calculus III, Summer 2021</li>
-  <li>MATH 122 - Business Calculus, Spring 2021</li>
+<h3>University of South Carolina</h3>
+<p class="note">Instructor of record: completely responsible for lectures, office hours, exams, homework assignments, and grades.</p>
+<ul class="dated">
+	<li>MATH 122 &ndash; Business calculus <span class="date">&mdash; <a href="/teaching/USCMATH122S24/USCMATH122S24.html">Spring 2024</a></span></li>
+	<li>MATH 111i &ndash; Intensive basic college mathematics <span class="date">&mdash; Fall 2023</span></li>
+	<li>MATH 174 &ndash; Discrete structures for computer science <span class="date">&mdash; Spring 2023</span></li>
+	<li>MATH 111 &ndash; Basic college mathematics <span class="date">&mdash; Fall 2022</span></li>
+	<li>MATH 241 &ndash; Calculus III <span class="date">&mdash; Summer 2022</span></li>
+	<li>MATH 122 &ndash; Business calculus <span class="date">&mdash; Spring 2022</span></li>
+	<li>MATH 111 &ndash; Basic college mathematics <span class="date">&mdash; Fall 2021 (overload)</span></li>
+	<li>MATH 115 &ndash; Precalculus <span class="date">&mdash; Fall 2021</span></li>
+	<li>MATH 241 &ndash; Calculus III <span class="date">&mdash; Summer 2021</span></li>
+	<li>MATH 122 &ndash; Business calculus <span class="date">&mdash; Spring 2021</span></li>
 </ul>
 
-<strong>University of New Mexico</strong>
-<ul>
-  <li>MATH 180 - Calculus I, Summer 2020</li>
-  <li>MATH 103 - Intermediate Algebra Part III, Fall 2018</li>
-  <li>MATH 102 - Intermediate Algebra Part II, Fall 2018</li>
-  <li>MATH 101 - Intermediate Algebra Part I, Fall 2018</li>
-  <li>MATH 121 - College Algebra, Fall 2017</li>
+<h3>University of New Mexico</h3>
+<p class="note">Instructor of record: completely responsible for lectures, office hours, exams, homework assignments, and grades.</p>
+<ul class="dated">
+	<li>MATH 180 &ndash; Calculus I <span class="date">&mdash; Summer 2020</span></li>
+	<li>MATH 103 &ndash; Intermediate algebra III <span class="date">&mdash; Fall 2018</span></li>
+	<li>MATH 102 &ndash; Intermediate algebra II <span class="date">&mdash; Fall 2018</span></li>
+	<li>MATH 101 &ndash; Intermediate algebra I <span class="date">&mdash; Fall 2018</span></li>
+	<li>MATH 121 &ndash; College algebra <span class="date">&mdash; Fall 2017</span></li>
+</ul>
+<p class="note">Graduate teaching assistant: completely responsible for grading exams and homework assignments.</p>
+<ul class="dated">
+	<li>MATH 521 &ndash; Abstract algebra (graduate course) <span class="date">&mdash; Spring 2020</span></li>
+	<li>MATH 319 &ndash; Number theory <span class="date">&mdash; Spring 2020</span></li>
+	<li>MATH 321 &ndash; Linear algebra with applications <span class="date">&mdash; Fall 2019</span></li>
+	<li>MATH 327 &ndash; Discrete structures <span class="date">&mdash; Spring 2019</span></li>
+	<li>MATH 322 &ndash; Modern algebra <span class="date">&mdash; Spring 2019</span></li>
+</ul>
+</details>
+
+<!-- ===================== MENTORSHIP ===================== -->
+<details id="mentorship">
+<summary><strong>Mentorship</strong></summary>
+<ul class="dated">
+	<li>Elías Guisado Villalgordo, PhD student at the Basque Center for Applied Mathematics (BCAM)
+		<span class="sub">Co-advised with Ilya Smirnov; expected 2028</span></li>
+</ul>
+</details>
+
+<!-- ===================== AWARDS ===================== -->
+<details id="awards">
+<summary><strong>Grants and awards</strong></summary>
+<ul class="dated">
+	<li>NSF MSPRF (recommended for award; not funded) <span class="date">&mdash; Spring 2026</span></li>
+	<li>Marie Skłodowska-Curie Seal of Excellence <span class="date">&mdash; Spring 2026</span></li>
+	<li>NSF MSPRF (recommended for award; not funded) <span class="date">&mdash; Spring 2025</span></li>
+	<li>Outstanding graduate student award in mathematics (UofSC) <span class="date">&mdash; Spring 2024</span></li>
+	<li>Teaching award from Student Disability Resource Center (UofSC) <span class="date">&mdash; Fall 2023</span></li>
+	<li>AMS Mathematical Research Communities <span class="date">&mdash; Summer 2023</span></li>
+	<li>AMS graduate student sectional travel grant <span class="date">&mdash; Spring 2023</span></li>
+	<li>AMS-NSF-Simons-ICM travel grant <span class="date">&mdash; Spring 2022</span></li>
+</ul>
+</details>
+
+<!-- ===================== SERVICE ===================== -->
+<details id="service">
+<summary><strong>Service</strong></summary>
+
+<h3>Organization</h3>
+<ul class="dated">
+	<li><a href="/organization/milano2025">Mini workshop: Derived categories in algebra, geometry, &amp; topology</a> <span class="date">&mdash; June 2025</span></li>
+	<li><a href="https://sites.unimi.it/geoalg/seminars.html">Algebraic geometry seminar (UniMi)</a> <span class="date">&mdash; Spring 2025 to January 2026</span></li>
+	<li><a href="https://danceseminar.github.io/">D.A.N.C.E. seminar</a> (online) <span class="date">&mdash; January 2025 to June 2026</span></li>
+	<li><a href="https://jointmathematicsmeetings.org/meetings/national/jmm2024/2300_program_ss105.html">JMM Special Session on derived categories, arithmetic &amp; geometry</a> <span class="date">&mdash; January 2024</span></li>
+	<li><a href="https://sc.edu/study/colleges_schools/artsandsciences/mathematics/beyond_classroom/colloquia_and_seminars/grad_colloquium/">Graduate colloquium (UofSC)</a> <span class="date">&mdash; Fall 2021 to Spring 2023</span></li>
+	<li><a href="https://www.scagnt.org/student_seminar/">Algebraic geometry and commutative algebra seminar (UofSC)</a> <span class="date">&mdash; Fall 2021 to Spring 2023</span></li>
 </ul>
 
+<h3>Refereeing and reviewing</h3>
+<ul>
+	<li>Bull. Lond. Math. Soc.</li>
+	<li>Appl. Categ. Struct.</li>
+	<li>Rend. Sem. Mat. Univ. Padova</li>
+	<li>zbMATH Open</li>
+</ul>
+
+<h3>Committees and other service</h3>
+<ul class="dated">
+	<li>Math 111 textbook committee (UofSC) <span class="date">&mdash; Spring 2024</span></li>
+	<li>Mathematics Tutoring Center coordinator (UofSC) <span class="date">&mdash; Summer 2023</span></li>
+	<li>Graduate student panel committee (UofSC) <span class="date">&mdash; Spring 2022</span></li>
+	<li>Graduate student panel committee (UofSC) <span class="date">&mdash; Summer 2021</span></li>
+	<li>Proctor for UNM PNM statewide mathematics exam <span class="date">&mdash; Spring 2019</span></li>
+	<li>Proctor for UNM PNM statewide mathematics exam <span class="date">&mdash; Fall 2017</span></li>
+	<li>City-wide concert and fundraiser, Nashua NH Soup Kitchen <span class="date">&mdash; Fall 2011</span></li>
+</ul>
+
+<h3>Other experience</h3>
+<p>Over ten years of experience in retail and food service, including supervisory duties such as training employees, coordinating high-volume operations, inventory auditing, and opening/closing procedures.</p>
 </details>
 
 <div class="cy-image">
